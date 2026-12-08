@@ -1,0 +1,339 @@
+
+/* Основные цвета приложения */
+html {
+    color-scheme: dark;
+
+    --lumo-base-color: #111018;
+    --lumo-body-text-color: #F5F3FF;
+    --lumo-header-text-color: #F5F3FF;
+    --lumo-secondary-text-color: #B4A9C5;
+
+    --lumo-primary-color: #8B5CF6;
+    --lumo-primary-text-color: #C4B5FD;
+    --lumo-primary-color-50pct: rgba(139, 92, 246, 0.5);
+    --lumo-primary-color-10pct: rgba(139, 92, 246, 0.15);
+
+    --vaadin-focus-ring-color: #8B5CF6;
+
+    /* Цвета CarManager */
+    --cm-background: #111018;
+    --cm-surface: #211C2C;
+    --cm-surface-hover: #2D243D;
+    --cm-border: #6D5296;
+    --cm-accent: #8B5CF6;
+    --cm-text: #C4B5FD;
+    --cm-muted: #B4A9C5;
+}
+
+/* Общий фон приложения */
+body {
+    background-color: var(--cm-background);
+    color: #F5F3FF;
+}
+
+/* Верхняя панель */
+vaadin-app-layout::part(navbar) {
+    background-color: var(--cm-background);
+    border-bottom: 1px solid #342B45;
+}
+
+/* Поля ввода */
+vaadin-text-field,
+vaadin-number-field,
+vaadin-integer-field,
+vaadin-big-decimal-field,
+vaadin-date-picker,
+vaadin-combo-box,
+vaadin-text-area {
+    --vaadin-input-field-background: var(--cm-surface);
+    --vaadin-input-field-value-color: #F5F3FF;
+    --vaadin-input-field-border-color: var(--cm-border);
+    --vaadin-input-field-label-color: var(--cm-text);
+    --vaadin-input-field-placeholder-color: #A99BBF;
+}
+
+/* Таблицы */
+vaadin-grid {
+    background-color: #191620;
+    color: #F5F3FF;
+    border: 1px solid var(--cm-border);
+    border-radius: 12px;
+}
+
+/* Заголовки таблиц */
+vaadin-grid::part(header-cell) {
+    background-color: var(--cm-surface);
+    color: var(--cm-text);
+    font-weight: 600;
+}
+
+/* Ячейки таблиц */
+vaadin-grid::part(body-cell) {
+    background-color: #191620;
+    color: #F5F3FF;
+}
+
+/* Обычные кнопки */
+vaadin-button:not([theme~="error"]) {
+    background-color: var(--cm-surface-hover);
+    color: var(--cm-text);
+    border: 1px solid var(--cm-border);
+}
+
+/* Наведение на кнопки */
+vaadin-button:not([theme~="error"]):hover {
+    background-color: #392B52;
+}
+
+/* Основные кнопки */
+vaadin-button[theme~="primary"]:not([theme~="error"]) {
+    background-color: #7C3AED;
+    color: white;
+    border: 1px solid var(--cm-accent);
+}
+
+/* Кнопки удаления */
+vaadin-button[theme~="error"] {
+    background-color: #30212B;
+    color: #F87171;
+    border: 1px solid #57303D;
+}
+
+/* Основные кнопки удаления */
+vaadin-button[theme~="error"][theme~="primary"] {
+    background-color: #DC2626;
+    color: white;
+}
+
+/* Ссылка CarManager на главную */
+.home-link {
+    display: inline-block;
+    border-radius: 10px;
+    transition: background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.home-link:hover {
+    background-color: rgba(139, 92, 246, 0.12);
+    transform: translateY(-2px);
+}
+    /* Главная страница CarManager */
+    .main-view {
+        align-items: center;
+        min-height: 100%;
+
+        background:
+                radial-gradient(
+                        ellipse at 15% 20%,
+                        #211A35 0%,
+                        transparent 45%
+                ),
+                radial-gradient(
+                        ellipse at 85% 80%,
+                        #2D2145 0%,
+                        transparent 40%
+                ),
+                var(--cm-background);
+
+        border-radius: 16px;
+    }
+
+    /* Заголовок главной страницы */
+    .main-title {
+        color: var(--cm-text);
+        background-color: var(--cm-surface);
+
+        padding: 8px 18px;
+        border-radius: 20px;
+
+        font-size: 30px;
+        font-weight: 600;
+        text-align: center;
+        margin: 0;
+    }
+
+    /* Описание приложения */
+    .main-description {
+        color: var(--cm-muted);
+
+        font-size: 20px;
+        text-align: center;
+        margin: 0 0 8px;
+    }
+
+    /* Декоративная линия */
+    .main-accent-line {
+        width: 64px;
+        height: 3px;
+
+        background-color: var(--cm-accent);
+        border-radius: 10px;
+        margin-bottom: 12px;
+    }
+
+    /* Сетка карточек статистики */
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 20px;
+        width: 100%;
+        max-width: 750px;
+    }
+
+    /* Карточка статистики */
+    .dashboard-card {
+        box-sizing: border-box;
+
+        width: 100%;
+        min-height: 180px;
+
+        background-color: var(--cm-surface);
+        border: 2px solid var(--cm-border);
+        border-radius: 16px;
+
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Число в карточке */
+    .dashboard-value {
+        color: var(--cm-text);
+
+        font-size: 40px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* Подпись в карточке */
+    .dashboard-label {
+        color: var(--cm-muted);
+
+        font-size: 17px;
+        text-align: center;
+        margin: 10px 0 0;
+    }
+
+    /* Панель навигации */
+    .main-navigation {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 12px;
+        width: 100%;
+        max-width: 900px;
+
+        margin-top: 28px;
+    }
+
+    /* Кнопки навигации */
+    vaadin-button.navigation-button {
+        background-color: var(--cm-surface);
+        color: var(--cm-text);
+
+        border: 1px solid var(--cm-accent);
+        border-radius: 10px;
+
+        padding: 12px 20px;
+        font-size: 15px;
+        font-weight: 600;
+
+        cursor: pointer;
+        min-width: 125px;
+    }
+
+    /* Наведение на кнопку навигации */
+    vaadin-button.navigation-button:hover {
+        background-color: var(--cm-surface-hover);
+    }
+
+/* Карточка графика */
+.chart-card {
+    background-color: var(--cm-surface);
+    border: 2px solid var(--cm-border);
+    border-radius: 16px;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 320px;
+}
+
+/* Заголовок графика */
+.chart-title {
+    color: var(--cm-text);
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+    margin: 0;
+}
+
+/* Область столбчатого графика */
+.chart-bars {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 12px;
+
+    width: 100%;
+    height: 240px;
+    padding-top: 15px;
+    box-sizing: border-box;
+}
+
+/* Отдельный столбец */
+.chart-column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    min-width: 0;
+    height: 100%;
+}
+
+/* Значение над столбцом */
+.chart-value {
+    color: var(--cm-text);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Столбец графика */
+.chart-bar {
+    width: 65%;
+    max-width: 65px;
+    min-height: 2px;
+
+    background-color: var(--cm-accent);
+    border-radius: 6px 6px 0 0;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Подсвечивает столбец при наведении */
+.chart-bar:hover {
+    background-color: var(--cm-text);
+}
+
+/* Подпись под столбцом */
+.chart-label {
+    color: var(--cm-muted);
+    font-size: 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    margin-top: 8px;
+}
+/* Располагает два графика рядом */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
